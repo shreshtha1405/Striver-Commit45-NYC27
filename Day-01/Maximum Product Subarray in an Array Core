@@ -1,0 +1,17 @@
+class Solution {
+public:
+    int maxProduct(vector<int>& nums) {
+        int maxi=INT_MIN;
+        int leftpro=1;
+        int rightpro=1;
+        int n = nums.size();
+        for(int i=0;i<nums.size();i++){
+           leftpro*=nums[i];
+           rightpro*=nums[n-i-1];
+           maxi=max(maxi,max(leftpro,rightpro));
+           if(leftpro==0)leftpro=1;
+             if(rightpro==0)rightpro=1;
+        }
+        return maxi;
+    }  
+};
